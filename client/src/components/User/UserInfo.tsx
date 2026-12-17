@@ -8,8 +8,6 @@ interface UserInfoProps {
   user: IUser;
 }
 const UserInfo = ({ user }: UserInfoProps) => {
-  console.log(user);
-
   const navigate = useNavigate();
   return (
     <section className="bg-white dark:bg-gray-900">

@@ -9,6 +9,7 @@ import type {
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { BASE_URL } from "../../utils/constants";
+import type { Id } from "react-toastify";
 
 export const createUser = createAsyncThunk<
   AuthResponse,
@@ -127,6 +128,31 @@ export const UploadAvatarFile = createAsyncThunk<
   }
 });
 
+export const removeAvatarFile = createAsyncThunk<
+  IUser,
+  void,
+  { rejectValue: string }
+>("auth/removeAvatarFile", async (_, thunkAPI) => {
+  try {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      return thunkAPI.rejectWithValue("Not authorized");
+    }
+
+    const res = await axios.delete(`${BASE_URL}/auth/avatar`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return res.data.user;
+  } catch (error: any) {
+    console.log("SERVER ERROR DATA:", error.response?.data);
+    const message = error.response?.data?.message || "Server Error";
+    return thunkAPI.rejectWithValue(message);
+  }
+});
+
 interface UserState {
   user: IUser | null;
   token: string | null;
@@ -136,6 +162,7 @@ interface UserState {
 
   isAvatarUploading: boolean;
   isUpdatingUser: boolean;
+  isAvatarRemoving: boolean;
 }
 
 const initialState: UserState = {
@@ -147,6 +174,7 @@ const initialState: UserState = {
 
   isAvatarUploading: false,
   isUpdatingUser: false,
+  isAvatarRemoving: false,
 };
 
 const userSlice = createSlice({
@@ -213,16 +241,15 @@ const userSlice = createSlice({
       })
       .addCase(updateUser.pending, (state) => {
         state.isLoading = true;
+        state.isUpdatingUser = true;
       })
       .addCase(updateUser.fulfilled, (state, action: PayloadAction<IUser>) => {
-        state.isLoading = false;
+        state.isAvatarUploading = false;
         state.user = action.payload;
-        state.isAuthenticated = true;
       })
       .addCase(updateUser.rejected, (state, action) => {
-        state.isAvatarUploading = true;
-        state.error = action.payload || "Not authorized";
-        state.isAuthenticated = false;
+        state.isAvatarUploading = false;
+        state.error = action.payload || "Failed to update user";
       })
       .addCase(UploadAvatarFile.pending, (state) => {
         state.isLoading = true;
@@ -230,12 +257,26 @@ const userSlice = createSlice({
       .addCase(
         UploadAvatarFile.fulfilled,
         (state, action: PayloadAction<IUser>) => {
-          state.isAvatarUploading = true;
+          state.isAvatarUploading = false;
           state.user = action.payload;
         },
       )
       .addCase(UploadAvatarFile.rejected, (state, action) => {
-        state.isAvatarUploading = true;
+        state.isUpdatingUser = false;
+        state.error = action.payload || "Failed to update user";
+      })
+      .addCase(removeAvatarFile.pending, (state) => {
+        state.isAvatarRemoving = true;
+      })
+      .addCase(
+        removeAvatarFile.fulfilled,
+        (state, action: PayloadAction<IUser>) => {
+          state.isAvatarRemoving = false;
+          state.user = action.payload;
+        },
+      )
+      .addCase(removeAvatarFile.rejected, (state, action) => {
+        state.isAvatarRemoving = false;
         state.error = action.payload || "Avatar upload failed";
       });
   },
