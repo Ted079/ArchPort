@@ -11,10 +11,11 @@ import Edit from "../../pages/EditProject/Edit";
 import Details from "../../pages/ProjectDetails/Details";
 import Setting from "../../pages/Profile/Setting";
 import ProjectGallery from "../../pages/ProjectImages/ProjectGallery";
-import DetailsModal from "../DetailsModal/DetailsModal";
-import AllProjects from "../../pages/SingleCategory/AllProjects";
+import AllProjects from "../../pages/Projects/AllProjects";
 import SearchPage from "../../pages/Search/SearchPage";
 import Blogs from "../../pages/Blogs/Blogs";
+import ProfileSettingsLayout from "../ProfileSettingsLayout/ProfileSettingsLayout";
+import PasswordChange from "../../pages/Profile/PasswordChange";
 
 const AppRoutes = () => {
   const location = useLocation();
@@ -22,19 +23,24 @@ const AppRoutes = () => {
   return (
     <>
       <Routes location={background || location}>
-        <Route element={<PrivateRoute />}></Route>
-        <Route path={ROUTES.PROJECT_CREATE} element={<Upload />} />
-        <Route path={ROUTES.PROJECT_EDIT} element={<Edit />} />
+        <Route element={<PrivateRoute />}>
+          <Route path={ROUTES.PROJECT_CREATE} element={<Upload />} />
+          <Route path={ROUTES.PROJECT_EDIT} element={<Edit />} />
+        </Route>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path={ROUTES.BLOGS} element={<Blogs />} />
           <Route path={ROUTES.PROJECT_DETAILS} element={<Details />} />
-          {/* <Route path={ROUTES.CATEGORY} element={<SingleCategory />} /> */}
           <Route path={ROUTES.PROJECTS} element={<AllProjects />} />
           <Route path={ROUTES.SEARCH} element={<SearchPage />} />
+
           <Route element={<PrivateRoute />}>
             <Route path={ROUTES.PROFILE} element={<Profile />} />
+            <Route  element={<ProfileSettingsLayout />}>
             <Route path={ROUTES.PROFILE_SETTINGS} element={<Setting />} />
+            <Route path={ROUTES.PROFILE_SETTING_PASSWORD} element={<PasswordChange />} />
+            </Route>
+
           </Route>
         </Route>
         <Route path={ROUTES.PROJECT_IMAGES} element={<ProjectGallery />} />

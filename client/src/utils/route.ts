@@ -15,6 +15,7 @@ export const ROUTES = {
   PROFILE: "/profile",
   PROFILE_SETTINGS: "/profile/settings",
   PROFILE_CREATE: "/profile/create",
+  PROFILE_SETTING_PASSWORD: "/profile/settings/password",
 
   PROJECT_CREATE: "/uploads",
   PROJECT_DETAILS: "/details/:id",

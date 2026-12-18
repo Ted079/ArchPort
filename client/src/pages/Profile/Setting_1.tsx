@@ -3,7 +3,7 @@ import { useAppDispatch, useAppSelector } from "../../store";
 import Button from "../../components/UI/Button";
 import { updateUser, UploadAvatarFile } from "../../store/user/authSlice";
 import Modal from "../../components/UI/Modal";
-import AvatarUpload from "./AvatarUpload";
+import AvatarUpload from "../../components/Image/AvatarUpload";
 
 function Setting() {
   const { user } = useAppSelector((state) => state.auth);
@@ -12,7 +12,6 @@ function Setting() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
 
-  // const form = useForm<>({});
 
   const handleFileChange = (file: File) => {
     setFile(file);
@@ -135,28 +134,19 @@ function Setting() {
                   type="name"
                   name="name"
                   className={`w-full py-2  px-4  rounded-lg  focus:outline-none border transition-all border-gray-300 focus:border-stone-500`}
-                  // className={`w-full py-2  px-4  rounded-lg  focus:outline-none border transition-all ${
-                  //   errors.title
-                  //     ? "border-red-500 "
-                  //     : "border-gray-300 focus:border-stone-500 "
-                  // }`}
-                  // placeholder={userData.name}
+                 
                   value={values.name}
                   onChange={handleChange}
                   placeholder="change name"
                 />
-                {/* {errors.title && ( */}
                 <p className="text-red-500 text-sm mt-1">
-                  {/* {errors.title.message} */}
                 </p>
-                {/* )} */}
               </div>
               <div className="mt-8">
                 <label className="block mb-3 font-medium  dark:text-gray-200">
                   Email
                 </label>
                 <input
-                  // {...register("location")}
                   type="email"
                   name="email"
                   value={values.email}
@@ -177,12 +167,7 @@ function Setting() {
                   Bio
                 </label>
                 <textarea
-                  // {...register("description")}
-                  // className={`block w-full py-2  rounded-lg px-4 focus:outline-none focus:ring focus:ring-opacity-40 border transition-all ${
-                  //   errors.description
-                  //     ? "border-red-500 focus:border-red-400 focus:ring-red-300"
-                  //     : "border-gray-300 focus:border-stone-400 focus:ring-stone-300"
-                  // }`}
+                 
                   className={`block w-full py-2  rounded-lg px-4 focus:outline-none focus:ring focus:ring-opacity-40 border transition-all  "border-red-500 focus:border-red-400 focus:ring-red-300"
                     border-gray-300 focus:border-stone-400 focus:ring-stone-300
                 }`}
@@ -192,22 +177,12 @@ function Setting() {
                   name="bio"
                   onChange={handleChange}
                 />
-                {/* {errors.description && ( */}
                 <p className="text-red-500 text-sm mt-1">
-                  {/* {errors.description.message} */}
                 </p>
-                {/* )} */}
               </div>
 
               <div className="mt-8 sm:mt-10 lg:mt-15 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between"></div>
-              {/* <Button
-              className="w-full sm:w-auto"
-              size="md"
-              variant="secondary"
-              type="submit"
-            >
-              Cancel
-            </Button> */}
+             
               <Button
                 className="w-full sm:w-auto"
                 size="md"

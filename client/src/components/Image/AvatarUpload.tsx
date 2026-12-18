@@ -1,4 +1,4 @@
-import { ImagesIcon } from "../../components/UI/icons/ImagesIcon";
+import { ImagesIcon } from "../UI/icons/ImagesIcon";
 
 interface AvatarUploadProps {
   displayAvatar?: string | null;
