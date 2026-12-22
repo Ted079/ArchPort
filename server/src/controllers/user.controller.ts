@@ -5,6 +5,7 @@ import {
   IUser,
   LoginDTO,
   RegisterDTO,
+  ChangePasswordDTO,
 } from "../../../shared/types/user.types";
 import {
   loginSchema,
@@ -148,9 +149,10 @@ export const meUpdate = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "Bad Request" });
     }
 
+    const { name, bio, email } = req.body;
     const user = await User.findByIdAndUpdate(
       req.userId,
-      { $set: req.body },
+      { $set: { name, bio, email } },
 
       { new: true, runValidators: true },
     ).select("-password");
@@ -166,7 +168,52 @@ export const meUpdate = async (req: Request, res: Response) => {
   }
 };
 
-export const changePassword = () => {};
+export const changePassword = async (req: Request, res: Response) => {
+  try {
+    if (!req.userId) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+
+    const { currentPassword, newPassword }: ChangePasswordDTO = req.body;
+
+    console.log(currentPassword);
+    console.log(newPassword);
+
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ message: "All fields are required!" });
+    }
+
+    const user = await User.findById(req.userId).select("+password");
+    console.log(user?.password);
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const isPasswordValid = await bcrypt.compare(
+      currentPassword,
+      user.password,
+    );
+
+    if (!isPasswordValid) {
+      return res.status(400).json({ message: "Current password is incorrect" });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(newPassword, salt);
+    user.password = hashedPassword;
+
+    await user.save();
+
+    return res.status(200).json({ message: "Password changed successfully" });
+  } catch (error) {
+    console.log(error);
+
+    return res.status(500).json({
+      message: "Server error",
+    });
+  }
+};
 
 export const uploadAvatar = async (req: Request, res: Response) => {
   if (!req.file) {

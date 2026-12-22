@@ -30,3 +30,8 @@ export interface IUpdateUser {
   email: string;
   bio: string;
 }
+
+export interface ChangePasswordDTO {
+  currentPassword: string;
+  newPassword: string;
+}

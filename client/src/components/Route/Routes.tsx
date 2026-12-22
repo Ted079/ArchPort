@@ -16,6 +16,7 @@ import SearchPage from "../../pages/Search/SearchPage";
 import Blogs from "../../pages/Blogs/Blogs";
 import ProfileSettingsLayout from "../ProfileSettingsLayout/ProfileSettingsLayout";
 import PasswordChange from "../../pages/Profile/PasswordChange";
+import AddCompanies from "../../pages/Profile/AddCompanies";
 
 const AppRoutes = () => {
   const location = useLocation();
@@ -39,6 +40,7 @@ const AppRoutes = () => {
             <Route  element={<ProfileSettingsLayout />}>
             <Route path={ROUTES.PROFILE_SETTINGS} element={<Setting />} />
             <Route path={ROUTES.PROFILE_SETTING_PASSWORD} element={<PasswordChange />} />
+            <Route path={ROUTES.PROFILE_SETTING_ADD_COMPANIES} element={<AddCompanies />} />
             </Route>
 
           </Route>

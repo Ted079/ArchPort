@@ -30,11 +30,3 @@ export const loginSchema = z.object({
 export type LoginFormData = z.infer<typeof loginSchema>;
 export type LoginError = z.ZodError<LoginFormData>;
 
-export const updateUserSchema = z.object({
-  name: z.string().trim().min(4).max(20, "Name  is too short"),
-  email: z.email("Invalied email"),
-  bio: z.string().max(500, "Bio is too long"),
-});
-
-export type UpdateUserFormData = z.infer<typeof updateUserSchema>;
-export type UpdateUserError = z.ZodError<UpdateUserFormData>;

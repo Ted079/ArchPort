@@ -1,13 +1,13 @@
 import { Outlet } from "react-router-dom";
-import Sidebar from "../../pages/Profile/Sidebar";
 import { useAppSelector } from "../../store";
+import Sidebar from "../ProfileSettingSidebar/Sidebar";
 
 const ProfileSettingsLayout = () => {
   const { user } = useAppSelector((state) => state.auth);
 
   return (
     <section className="mt-12 mb-20">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-24">
         <div className="flex items-center gap-4 mb-12">
           <img
             src={user?.avatar || "/default-avatar.png"}
@@ -27,10 +27,9 @@ const ProfileSettingsLayout = () => {
           </div>
         </div>
 
-        {/* Sidebar + Content */}
-        <div className="grid grid-cols-1 md:grid-cols-[220px_minmax(0,1fr)] gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-4 lg:gap-4">
           <aside className="w-full">
-            <Sidebar />
+            <Sidebar/>
           </aside>
 
           <main className="min-w-0 w-full">

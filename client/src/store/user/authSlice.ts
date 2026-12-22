@@ -5,11 +5,11 @@ import type {
   IUser,
   LoginDTO,
   IUpdateUser,
+  ChangePasswordDTO,
 } from "../../../../shared/types/user.types";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { BASE_URL } from "../../utils/constants";
-import type { Id } from "react-toastify";
 
 export const createUser = createAsyncThunk<
   AuthResponse,
@@ -91,7 +91,44 @@ export const updateUser = createAsyncThunk<
 
     return response.data;
   } catch (error: any) {
-    return thunkAPI.rejectWithValue("Not authorized!");
+    console.log("SERVER ERROR DATA:", error.response?.data);
+    const message = error.response?.data?.message || "Server Error";
+    return thunkAPI.rejectWithValue(message);
+  }
+});
+
+interface ChangePasswordResponse {
+  message: string;
+}
+
+export const changePassword = createAsyncThunk<
+  ChangePasswordResponse,
+  ChangePasswordDTO,
+  { rejectValue: string }
+>("auth/changePassword", async (credentials, thunkAPI) => {
+  try {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      return thunkAPI.rejectWithValue("Not authorized");
+    }
+
+    const res = await axios.patch<ChangePasswordResponse>(
+      `${BASE_URL}/auth/me/password`,
+      credentials,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    return res.data;
+  } catch (error: any) {
+    console.log("SERVER ERROR DATA:", error.response?.data);
+    const message =
+      error.response?.data?.message || "Failed to change password";
+    return thunkAPI.rejectWithValue(message);
   }
 });
 
@@ -163,6 +200,7 @@ interface UserState {
   isAvatarUploading: boolean;
   isUpdatingUser: boolean;
   isAvatarRemoving: boolean;
+  isChangingPassword:boolean;
 }
 
 const initialState: UserState = {
@@ -175,6 +213,7 @@ const initialState: UserState = {
   isAvatarUploading: false,
   isUpdatingUser: false,
   isAvatarRemoving: false,
+  isChangingPassword:false,
 };
 
 const userSlice = createSlice({
@@ -244,13 +283,28 @@ const userSlice = createSlice({
         state.isUpdatingUser = true;
       })
       .addCase(updateUser.fulfilled, (state, action: PayloadAction<IUser>) => {
-        state.isAvatarUploading = false;
+        state.isLoading = false;
         state.user = action.payload;
       })
       .addCase(updateUser.rejected, (state, action) => {
-        state.isAvatarUploading = false;
+        state.isLoading = false;
         state.error = action.payload || "Failed to update user";
       })
+
+      .addCase(changePassword.pending, (state) => {
+        state.isLoading = true;
+        state.isChangingPassword = true;
+      })
+      .addCase(changePassword.fulfilled, (state) => {
+        state.isLoading = false;
+        state.isChangingPassword = false;
+      })
+      .addCase(changePassword.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isChangingPassword = false;
+        state.error = action.payload || "Failed to update user";
+      })
+
       .addCase(UploadAvatarFile.pending, (state) => {
         state.isLoading = true;
       })

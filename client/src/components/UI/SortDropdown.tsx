@@ -22,7 +22,6 @@ const SortDropdown = ({ sortValue, onChange }: SortDropdownProps) => {
   UseClickOutside(ref, () => setIsOpen(false));
   return (
     <div className="relative w-full ">
-      {/* delete:  text-left*/}
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         className="

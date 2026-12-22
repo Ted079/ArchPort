@@ -3,7 +3,6 @@ export const ROUTES = {
   LOGIN: "/singin",
   SIGNUP: "/singup",
 
-  // CATEGORY: "/categories/:category",
   SEARCH: "/search",
   PROJECTS: "/projects",
 
@@ -16,6 +15,7 @@ export const ROUTES = {
   PROFILE_SETTINGS: "/profile/settings",
   PROFILE_CREATE: "/profile/create",
   PROFILE_SETTING_PASSWORD: "/profile/settings/password",
+  PROFILE_SETTING_ADD_COMPANIES: "/profile/settings/companies",
 
   PROJECT_CREATE: "/uploads",
   PROJECT_DETAILS: "/details/:id",

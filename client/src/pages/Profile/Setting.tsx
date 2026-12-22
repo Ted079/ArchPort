@@ -12,7 +12,7 @@ import { useForm } from "react-hook-form";
 import {
   updateUserSchema,
   type UpdateUserFormData,
-} from "../../../../shared/validators/auth.validators";
+} from "../../../../shared/validators/user.validators";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router-dom";
 
@@ -107,7 +107,7 @@ function Setting() {
 
   return (
     <>
-      <section className="">
+      <section>
         <form className="w-full" onSubmit={handleSubmit(onSubmit)} noValidate>
           <div className="w-full p-6  border border-gray-200 rounded-2xl">
             <h1 className="uppercase text-sm font-bold text-gray-900 ">

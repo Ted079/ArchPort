@@ -6,6 +6,7 @@ import {
   uploadAvatar,
   deleteAvatar,
   meUpdate,
+  changePassword,
 } from "../controllers/user.controller";
 import { checkAuth } from "../middleware/checkAuth";
 import { upload } from "../middleware/multer";
@@ -19,6 +20,7 @@ router.post("/login", login);
 //current user
 router.get("/me", checkAuth, getMe);
 router.patch("/me", checkAuth, meUpdate);
+router.patch("/me/password", checkAuth, changePassword);
 // router.delete("/me/", checkAuth, meUpdate);
 
 //avatar
